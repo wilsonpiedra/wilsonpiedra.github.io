@@ -35,3 +35,19 @@ p {
     max-width: 800px;
     margin: 0 auto;
 }
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.social-links a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.social-links a:hover {
+    color: #929292;
+}
