@@ -30,3 +30,8 @@ h1 {
 p {
     margin-bottom: 12px;
 }
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
