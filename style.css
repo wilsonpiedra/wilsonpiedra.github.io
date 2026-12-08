@@ -11,7 +11,7 @@ body {
     font-family: "Roboto Mono", monospace;
     font-style: normal;
     font-weight: 400;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
     padding: 48px;
 }
@@ -21,10 +21,10 @@ main {
 }
 
 h1 {
-    color: #d0d0d0;
-    font-size: 22px;
+    color: #E0E0E0;
+    font-size: 24px;
     font-weight: 700;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 p {
@@ -40,17 +40,48 @@ p {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+
 }
 
 .social-links a,
 .social-links a:visited {
-    color: #fff;
+    position: relative;
+    display: inline-block;
+    color: #E0E0E0;
     text-decoration: none;
-    border-bottom: 1px solid #fff;
+    transition: color 0.2s ease;
 }
 
-.social-links a:hover {
-    color: #929292;
-    border-color: #929292;
+.social-links a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background: #E0E0E0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.social-links a::after {
+    content: "→";
+    display: inline-block;
+    transition: transform 0.2s ease;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.social-links a:hover::before {
+    transform: scaleX(1);
+}
+
+.social-links a:hover::after {
+    transform: translateX(3px);
+}
+
+.japanese {
+    font-weight: 400;
+    color: #666666;
 }
