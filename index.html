@@ -38,14 +38,15 @@
             <p>I make things.</p>
 
             <div class="social-links">
-                <a href="https://github.com/wilsonpiedra" target="_blank" rel="noopener noreferrer">github </a>
-                <a href="https://linkedin.com/in/wilsonpiedra" target="_blank" rel="noopener noreferrer">linkedin </a>
-                <a href="https://instagram.com/teiodev" target="_blank" rel="noopener noreferrer">instagram </a>
+                <a href="https://github.com/wilsonpiedra" target="_blank" rel="noopener noreferrer">github</a>
+                <a href="https://linkedin.com/in/wilsonpiedra" target="_blank" rel="noopener noreferrer">linkedin</a>
+                <a href="https://instagram.com/teiodev" target="_blank" rel="noopener noreferrer">instagram</a>
             </div>
         </main>
     </div>
 
     <script>
+        
         const path = document.getElementById("lifeline-path");
 
         const height = 600;
@@ -59,13 +60,17 @@
             let d = "";
 
             for (let y = 0; y <= height; y += 2) {
-                // Combine different wave sizes
-                const x =
-                    center
-                    + Math.sin(y * 0.025 + time) * 18
+
+                // Smoothly reduce movement near both endpoints
+                const envelope = Math.sin(Math.PI * y / height);
+
+                const wave =
+                    Math.sin(y * 0.025 + time) * 18
                     + Math.sin(y * 0.065 - time * 1.4) * 10
                     + Math.sin(y * 0.12 + time * 0.7) * 5
                     + Math.sin(y * 0.008 + time * 0.5) * 12;
+
+                const x = center + wave * envelope;
 
                 d += (y === 0 ? "M" : "L") + x + " " + y + " ";
             }
@@ -76,6 +81,7 @@
         }
 
         animate();
+
 </script>
 
 </body>
