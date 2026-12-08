@@ -16,6 +16,18 @@
     <meta name="theme-color" content="#0a0a0a">
     <meta name="color-scheme" content="dark light">
 
+    <script>
+        const savedTheme = localStorage.getItem("theme");
+        const initialTheme = savedTheme === "light" ? "light" : "dark";
+
+        document.documentElement.classList.toggle(
+            "light",
+            initialTheme === "light"
+        );
+
+        document.documentElement.style.colorScheme = initialTheme;
+    </script>
+
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +36,12 @@
 </head>
 
 <body>
+
+    <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+        <span id="theme-label">light</span>
+        <span id="theme-icon">◐</span>
+        
+    </button>
 
     <svg class="lifeline" viewBox="0 0 100 600" preserveAspectRatio="none">
         <path id="lifeline-path"
@@ -46,7 +64,8 @@
     </div>
 
     <script>
-        
+        // Lifeline animation
+
         const path = document.getElementById("lifeline-path");
 
         const height = 600;
@@ -61,7 +80,6 @@
 
             for (let y = 0; y <= height; y += 2) {
 
-                // Smoothly reduce movement near both endpoints
                 const envelope = Math.sin(Math.PI * y / height);
 
                 const wave =
@@ -82,7 +100,46 @@
 
         animate();
 
-</script>
+
+        // Theme toggle
+
+        const toggle = document.getElementById("theme-toggle");
+        const icon = document.getElementById("theme-icon");
+        const label = document.getElementById("theme-label");
+
+        function setTheme(theme) {
+
+            const isLight = theme === "light";
+
+            document.documentElement.classList.toggle("light", isLight);
+            document.documentElement.style.colorScheme = theme;
+
+            icon.textContent = isLight ? "◐" : "◐";
+            label.textContent = isLight ? "dark" : "light";
+
+            toggle.setAttribute(
+                "aria-label",
+                `Switch to ${isLight ? "dark" : "light"} mode`
+            );
+
+            document.querySelector('meta[name="theme-color"]')
+                .setAttribute(
+                    "content",
+                    isLight ? "#f5f5f5" : "#0a0a0a"
+                );
+
+            localStorage.setItem("theme", theme);
+        }
+
+        toggle.addEventListener("click", () => {
+            const isLight = document.documentElement.classList.contains("light");
+
+            setTheme(isLight ? "dark" : "light");
+        });
+
+        setTheme(initialTheme);
+
+    </script>
 
 </body>
 </html>
