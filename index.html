@@ -6,45 +6,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>teio.</title>
 
-    <!-- Standard favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-
-    <!-- SVG favicon with light/dark mode support -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-    <!-- PNG fallbacks -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-
-    <!-- Apple -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-    <!-- Android / PWA -->
     <link rel="manifest" href="/site.webmanifest">
 
-    <!-- Browser theme -->
-    <meta name="theme-color" content="#171717">
+    <meta name="theme-color" content="#0a0a0a">
     <meta name="color-scheme" content="dark light">
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
+
+    <svg class="lifeline" viewBox="0 0 100 600" preserveAspectRatio="none">
+        <path id="lifeline-path"
+            d="M 50 0 C 40 100, 60 150, 50 200 C 40 300, 60 350, 50 400 C 40 500, 60 550, 50 600">
+        </path>
+    </svg>
+
     <div class="container">
         <main>
             <h1>teio <span class="japanese">テイオ</span></h1>
-            <p>I make things.</p>
-            <div class="social-links">
-            <a href="https://github.com/wilsonpiedra" target="_blank">github </a>
-            <a href="https://linkedin.com/in/wilsonpiedra" target="_blank">linkedin </a>
-            <a href="https://instagram.com/teiodev" target="_blank">instagram </a>
 
-</div>
+            <p>I make things.</p>
+
+            <div class="social-links">
+                <a href="https://github.com/wilsonpiedra" target="_blank" rel="noopener noreferrer">github</a>
+                <a href="https://linkedin.com/in/wilsonpiedra" target="_blank" rel="noopener noreferrer">linkedin</a>
+                <a href="https://instagram.com/teiodev" target="_blank" rel="noopener noreferrer">instagram</a>
+            </div>
         </main>
     </div>
+
+    <script>
+        const path = document.getElementById("lifeline-path");
+
+        const height = 600;
+        const center = 50;
+
+        let time = 0;
+
+        function animate() {
+            time += 0.018;
+
+            let d = "";
+
+            for (let y = 0; y <= height; y += 2) {
+                // Combine different wave sizes
+                const x =
+                    center
+                    + Math.sin(y * 0.025 + time) * 18
+                    + Math.sin(y * 0.065 - time * 1.4) * 10
+                    + Math.sin(y * 0.12 + time * 0.7) * 5
+                    + Math.sin(y * 0.008 + time * 0.5) * 12;
+
+                d += (y === 0 ? "M" : "L") + x + " " + y + " ";
+            }
+
+            path.setAttribute("d", d);
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+</script>
+
 </body>
 </html>
