@@ -6,19 +6,27 @@
 }
 
 body {
-    background: #171717;
+    background: #0a0a0a;
     color: #929292;
     font-family: "Roboto Mono", monospace;
-    font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 1.6;
     padding: 48px;
 }
 
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 main {
     max-width: 700px;
 }
+
 
 h1 {
     color: #E0E0E0;
@@ -31,16 +39,16 @@ p {
     margin-bottom: 32px;
 }
 
-.container {
-    max-width: 800px;
-    margin: 0 auto;
+.japanese {
+    font-weight: 400;
+    color: #929292;
 }
+
 
 .social-links {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
 }
 
 .social-links a,
@@ -81,7 +89,32 @@ p {
     transform: translateX(3px);
 }
 
-.japanese {
-    font-weight: 400;
-    color: #666666;
+
+.lifeline {
+    position: fixed;
+    left: calc(50% - 400px - 192px);
+    top: 0;
+    width: 60px;
+    height: 100vh;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.lifeline path {
+    fill: none;
+    stroke: #929292;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .lifeline {
+        left: 4px;
+        width: 40px;
+        opacity: 0.6;
+    }
 }
