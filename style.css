@@ -12,7 +12,7 @@ body {
     font-weight: 400;
     font-size: 16px;
     line-height: 1.6;
-    padding: 48px;
+    padding: 64px;
 }
 
 
@@ -20,7 +20,10 @@ body {
     position: relative;
     z-index: 2;
     max-width: 800px;
+    min-height: calc(100vh - 128px);
     margin: 0 auto;
+    display: flex;
+    align-items: center;
 }
 
 main {
@@ -75,6 +78,7 @@ p {
 
 .social-links a::after {
     content: "→";
+    margin-left: 8px;
     display: inline-block;
     transition: transform 0.2s ease;
     font-size: 24px;
@@ -86,7 +90,7 @@ p {
 }
 
 .social-links a:hover::after {
-    transform: translateX(3px);
+    transform: translateX(4px);
 }
 
 
