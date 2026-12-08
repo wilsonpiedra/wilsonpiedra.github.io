@@ -1,4 +1,24 @@
 
+:root {
+    color-scheme: dark;
+
+    --background: #0a0a0a;
+    --text: #929292;
+    --heading: #e0e0e0;
+    --link: #e0e0e0;
+    --lifeline: #929292;
+}
+
+:root.light {
+    color-scheme: light;
+
+    --background: #f5f5f5;
+    --text: #737373;
+    --heading: #171717;
+    --link: #171717;
+    --lifeline: #b0b0b0;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,15 +26,16 @@
 }
 
 body {
-    background: #0a0a0a;
-    color: #929292;
+    background: var(--background);
+    color: var(--text);
     font-family: "Roboto Mono", monospace;
     font-weight: 400;
     font-size: 16px;
     line-height: 1.6;
     padding: 64px;
-}
 
+    transition: background 0.3s ease, color 0.3s ease;
+}
 
 .container {
     position: relative;
@@ -31,12 +52,12 @@ main {
     padding: 32px;
 }
 
-
 h1 {
-    color: #E0E0E0;
+    color: var(--heading);
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 16px;
+    transition: color 0.3s ease;
 }
 
 p {
@@ -45,9 +66,10 @@ p {
 
 .japanese {
     font-weight: 400;
-    color: #929292;
+    color: var(--text);
 }
 
+/* Social links */
 
 .social-links {
     display: flex;
@@ -59,7 +81,7 @@ p {
 .social-links a:visited {
     position: relative;
     display: inline-block;
-    color: #E0E0E0;
+    color: var(--link);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -71,7 +93,7 @@ p {
     bottom: -3px;
     width: 100%;
     height: 2px;
-    background: #E0E0E0;
+    background: var(--link);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.25s ease;
@@ -94,6 +116,42 @@ p {
     transform: translateX(4px);
 }
 
+/* Theme toggle */
+
+/* Theme toggle */
+
+.theme-toggle {
+    position: fixed;
+    top: 32px;
+    right: 40px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px;
+    border: none;
+    background: transparent;
+
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--heading);
+}
+
+#theme-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Lifeline */
 
 .lifeline {
     position: fixed;
@@ -108,18 +166,40 @@ p {
 
 .lifeline path {
     fill: none;
-    stroke: #929292;
+    stroke: var(--lifeline);
     stroke-width: 1px;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+
+    transition: stroke 0.3s ease;
 }
 
 /* Mobile */
 
+/* Mobile */
+
 @media (max-width: 600px) {
+
+    body {
+        padding: 0 32px;
+    }
+
+    .container {
+        min-height: 100vh;
+    }
+
+    main {
+        padding: 64px;
+    }
+
     .lifeline {
         width: 60px;
         opacity: 1;
+    }
+
+    .theme-toggle {
+        top: 20px;
+        right: 20px;
     }
 }
