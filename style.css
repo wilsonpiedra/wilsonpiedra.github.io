@@ -78,7 +78,7 @@ p {
 .content-section {
     display: grid;
     grid-template-columns: 100px 1fr;
-    column-gap: 32px;
+    column-gap: 64px;
     margin-bottom: 48px;
 }
 
