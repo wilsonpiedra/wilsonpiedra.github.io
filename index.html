@@ -40,7 +40,6 @@
     <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
         <span id="theme-label">light</span>
         <span id="theme-icon">◐</span>
-        
     </button>
 
     <svg class="lifeline" viewBox="0 0 100 600" preserveAspectRatio="none">
@@ -53,17 +52,107 @@
         <main>
             <h1>teio <span class="japanese">テイオ</span></h1>
 
-            <p>I make things.</p>
+            <p class="intro">I craft pixels.</p>
 
-            <div class="social-links">
-                <a href="https://github.com/wilsonpiedra" target="_blank" rel="noopener noreferrer">github</a>
-                <a href="https://linkedin.com/in/wilsonpiedra" target="_blank" rel="noopener noreferrer">linkedin</a>
-                <a href="https://instagram.com/teiodev" target="_blank" rel="noopener noreferrer">instagram</a>
-            </div>
+            <section class="content-section">
+                <h2>about</h2>
+
+                <div class="section-content">
+                    <p>
+                        I'm Wilson. I design and build for the web, make indie games, and experiment with code and visuals.
+                    </p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>projects</h2>
+
+                <div class="section-content project-list">
+
+                    <details class="project">
+                        <summary>Mule: Deliver The Vessel</summary>
+
+                        <div class="project-content">
+                            <p>
+                                A 2D atmospheric pixel-art game about a slave automaton
+                                tasked with delivering a human vessel through a ruined world.
+                            </p>
+                            <p class="project-meta">game development · godot</p>
+                        </div>
+                    </details>
+
+                    <details class="project">
+                        <summary>Coming soon</summary>
+
+                        <div class="project-content">
+                            <p>Coming soon.</p>
+                            <p class="project-meta">web development · experimental</p>
+                        </div>
+                    </details>
+
+                    <details class="project">
+                        <summary>Coming soon</summary>
+
+                        <div class="project-content">
+                            <p>Coming soon.</p>
+                            <p class="project-meta">web development · experimental</p>
+                        </div>
+                    </details>
+
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>social</h2>
+
+                <div class="section-content social-links">
+                    <a href="https://github.com/wilsonpiedra" target="_blank" rel="noopener noreferrer">github</a>
+                    <a href="https://linkedin.com/in/wilsonpiedra" target="_blank" rel="noopener noreferrer">linkedin</a>
+                    <a href="https://instagram.com/teiodev" target="_blank" rel="noopener noreferrer">instagram</a>
+                </div>
+            </section>
         </main>
     </div>
 
     <script>
+
+        // Initial vertical positioning
+
+        const main = document.querySelector("main");
+        const container = document.querySelector(".container");
+        const projects = document.querySelectorAll(".project");
+
+        function centerInitially() {
+            if ([...projects].some(project => project.open)) {
+                return;
+            }
+
+            main.style.marginTop = "0px";
+
+            const containerHeight = container.clientHeight;
+            const contentHeight = main.offsetHeight;
+
+            const top = Math.max(
+                0,
+                (containerHeight - contentHeight) / 2
+            );
+
+            main.style.marginTop = `${top}px`;
+        }
+
+        window.addEventListener("load", centerInitially);
+
+        window.addEventListener("resize", centerInitially);
+
+        projects.forEach(project => {
+            project.addEventListener("toggle", () => {
+                if (![...projects].some(item => item.open)) {
+                    centerInitially();
+                }
+            });
+        });
+
+
         // Lifeline animation
 
         const path = document.getElementById("lifeline-path");
@@ -114,7 +203,7 @@
             document.documentElement.classList.toggle("light", isLight);
             document.documentElement.style.colorScheme = theme;
 
-            icon.textContent = isLight ? "◐" : "◐";
+            icon.textContent = "◐";
             label.textContent = isLight ? "dark" : "light";
 
             toggle.setAttribute(
