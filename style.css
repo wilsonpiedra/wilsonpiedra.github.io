@@ -124,6 +124,16 @@ p {
     width: 100%;
 }
 
+/* First item: bottom only */
+.project:first-child summary {
+    padding-top: 0;
+}
+
+/* Last item: top only */
+.project:last-child summary {
+    padding-bottom: 0;
+}
+
 .project summary::-webkit-details-marker {
     display: none;
 }
@@ -190,7 +200,7 @@ p {
     color: var(--link);
     text-decoration: none;
     transition: color 0.2s ease;
-    padding: 4px 0;
+    padding-bottom: 4px;
 }
 
 .social-links a::before {
