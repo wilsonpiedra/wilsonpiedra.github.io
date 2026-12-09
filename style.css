@@ -103,9 +103,12 @@ p {
     flex-direction: column;
 }
 
+.project:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+}
+
 .project {
     width: 100%;
-    border-bottom: 1px solid var(--border);
 }
 
 .project summary {
