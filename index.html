@@ -55,24 +55,25 @@
             <p class="intro">I craft pixels.</p>
 
             <section class="content-section">
-                <h2>[about]</h2>
+                <h2>about</h2>
 
                 <div class="section-content">
                     <p>
-                        Hello! My name is Wilson. I live in Uruguay.
+                        My name is Wilson. I live in Uruguay.
                     </p>
+
                     <p>
-                        I design and build for the web, make indie games, and experiment with code and visuals.
+                       I'm interested in programming, visual design, and creating things through code. <a class="text-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>.
                     </p>
                 </div>
             </section>
 
             <section class="content-section">
-                <h2>[projects]</h2>
+                <h2>projects</h2>
 
                 <div class="section-content project-list">
 
-                    <details class="project">
+                    <details class="project" name="projects">
                         <summary>Mule: Deliver The Vessel</summary>
 
                         <div class="project-content">
@@ -84,7 +85,7 @@
                         </div>
                     </details>
 
-                    <details class="project">
+                    <details class="project" name="projects">
                         <summary>Coming soon</summary>
 
                         <div class="project-content">
@@ -92,8 +93,7 @@
                             <p class="project-meta">web development · experimental</p>
                         </div>
                     </details>
-
-                    <details class="project">
+                    <details class="project" name="projects">
                         <summary>Coming soon</summary>
 
                         <div class="project-content">
@@ -106,12 +106,19 @@
             </section>
 
             <section class="content-section">
-                <h2>[social]</h2>
+                <h2>links</h2>
 
                 <div class="section-content social-links">
                     <a href="https://github.com/wilsonpiedra" target="_blank" rel="noopener noreferrer">github</a>
                     <a href="https://linkedin.com/in/wilsonpiedra" target="_blank" rel="noopener noreferrer">linkedin</a>
                     <a href="https://instagram.com/teiodev" target="_blank" rel="noopener noreferrer">instagram</a>
+                </div>
+            </section>
+            <section class="content-section">
+                <h2>contact</h2>
+
+                <div class="section-content social-links">
+                    <a class="text-link" href="mailto:hi@teio.space">hi@teio.space</a>
                 </div>
             </section>
         </main>
@@ -137,7 +144,7 @@
 
             const top = Math.max(
                 0,
-                (containerHeight - contentHeight) / 2
+                Math.round((containerHeight - contentHeight) / 2)
             );
 
             main.style.marginTop = `${top}px`;
@@ -146,14 +153,6 @@
         window.addEventListener("load", centerInitially);
 
         window.addEventListener("resize", centerInitially);
-
-        projects.forEach(project => {
-            project.addEventListener("toggle", () => {
-                if (![...projects].some(item => item.open)) {
-                    centerInitially();
-                }
-            });
-        });
 
 
         // Lifeline animation
