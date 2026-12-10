@@ -140,10 +140,6 @@ p {
     padding-top: 0;
 }
 
-.project:last-child summary {
-    padding-bottom: 0;
-}
-
 .project summary::-webkit-details-marker {
     display: none;
 }
