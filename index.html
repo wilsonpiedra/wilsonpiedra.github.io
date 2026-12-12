@@ -39,7 +39,7 @@
 
     <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
         <span id="theme-label">light</span>
-        <span id="theme-icon">◐</span>
+        <span id="theme-icon" class="icon" aria-hidden="true"></span>
     </button>
 
     <svg class="lifeline" viewBox="0 0 100 600" preserveAspectRatio="none">
@@ -59,11 +59,10 @@
 
                 <div class="section-content">
                     <p>
-                        My name is Wilson. I live in Uruguay.
+                        My name is Wilson. I live in Uruguay. I code, design, and create visual experiences. 
                     </p>
-
                     <p>
-                       I'm interested in programming, visual design, and creating things through code. <a class="text-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>.
+                        <a class="text-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
                     </p>
                 </div>
             </section>
@@ -74,7 +73,7 @@
                 <div class="section-content project-list">
 
                     <details class="project" name="projects">
-                        <summary>Mule: Deliver The Vessel</summary>
+                        <summary><span>Mule: Deliver The Vessel</span></summary>
 
                         <div class="project-content">
                             <p>
@@ -86,7 +85,7 @@
                     </details>
 
                     <details class="project" name="projects">
-                        <summary>Coming soon</summary>
+                        <summary><span>Coming soon</span></summary>
 
                         <div class="project-content">
                             <p>Coming soon.</p>
@@ -94,7 +93,7 @@
                         </div>
                     </details>
                     <details class="project" name="projects">
-                        <summary>Coming soon</summary>
+                        <summary><span>Coming soon</span></summary>
 
                         <div class="project-content">
                             <p>Coming soon.</p>
@@ -207,6 +206,7 @@
 
             icon.textContent = "◐";
             label.textContent = isLight ? "dark" : "light";
+            toggle.classList.toggle("active", isLight);
 
             toggle.setAttribute(
                 "aria-label",
