@@ -1,4 +1,8 @@
 
+/* ========================================
+   1. THEME VARIABLES
+======================================== */
+
 :root {
     color-scheme: dark;
 
@@ -8,18 +12,27 @@
     --link: #e0e0e0;
     --lifeline: #929292;
     --border: #313131;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
 }
 
 :root.light {
     color-scheme: light;
 
     --background: #f5f5f5;
-    --text: #858585;
+    --text: #747474;
     --heading: #505050;
     --link: #555555;
     --lifeline: #c4c4c4;
     --border: #d5d5d5;
 }
+
+
+/* ========================================
+   2. RESET & GLOBAL STYLES
+======================================== */
 
 * {
     margin: 0;
@@ -35,8 +48,12 @@ body {
     font-weight: 400;
     line-height: 1.6;
     padding: 64px;
-    transition: background 0.3s ease, color 0.3s ease;
 }
+
+
+/* ========================================
+   3. PAGE LAYOUT
+======================================== */
 
 .container {
     position: relative;
@@ -54,12 +71,16 @@ main {
     padding: 32px;
 }
 
+
+/* ========================================
+   4. TYPOGRAPHY & CONTENT
+======================================== */
+
 h1 {
     color: var(--heading);
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 16px;
-    transition: color 0.3s ease;
 }
 
 p {
@@ -74,6 +95,11 @@ p {
 .intro {
     margin-bottom: 64px;
 }
+
+
+/* ========================================
+   5. CONTENT SECTIONS
+======================================== */
 
 .content-section {
     display: grid;
@@ -109,6 +135,11 @@ p {
     min-width: 0;
 }
 
+
+/* ========================================
+   6. PROJECTS & ACCORDION
+======================================== */
+
 .project-list {
     display: flex;
     flex-direction: column;
@@ -131,9 +162,9 @@ p {
     font-size: 16px;
     cursor: pointer;
     list-style: none;
-    transition: color 0.2s ease;
     padding: 16px 0;
     width: 100%;
+    transition: color 0.2s ease;
 }
 
 .project:first-child summary {
@@ -142,6 +173,15 @@ p {
 
 .project summary::-webkit-details-marker {
     display: none;
+}
+
+.project summary span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.project summary:hover span {
+    transform: translateX(4px);
 }
 
 .project summary::after {
@@ -167,19 +207,20 @@ p {
     animation: arrow-bounce 0.5s ease;
 }
 
-@keyframes arrow-bounce {
-    0%, 100% {
-        translate: 0 0;
-    }
-
-    40% {
-        translate: 0 -5px;
-    }
-
-    70% {
-        translate: 0 2px;
-    }
+.project-content {
+    padding: 0;
 }
+
+.project-content p {
+    margin-bottom: 12px;
+}
+
+.project-meta {
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* Accordion animation */
 
 @supports (interpolate-size: allow-keywords) {
     .project::details-content {
@@ -198,18 +239,12 @@ p {
     }
 }
 
-.project-content {
-    padding: 0;
-}
 
-.project-content p {
-    margin-bottom: 12px;
-}
+/* ========================================
+   7. LINKS & SOCIAL ICONS
+======================================== */
 
-.project-meta {
-    color: var(--text);
-    font-size: 12px;
-}
+/* Social links */
 
 .social-links {
     display: flex;
@@ -224,8 +259,8 @@ p {
     display: inline-block;
     color: var(--link);
     text-decoration: none;
+    padding-bottom: 2px;
     transition: color 0.2s ease;
-    padding-bottom: 4px;
 }
 
 .social-links a::before {
@@ -249,7 +284,9 @@ p {
     margin-left: 8px;
     vertical-align: middle;
     background-color: currentColor;
+
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.2929 4.29289C12.6834 3.90237 13.3166 3.90237 13.7071 4.29289L20.7071 11.2929C21.0976 11.6834 21.0976 12.3166 20.7071 12.7071L13.7071 19.7071C13.3166 20.0976 12.6834 20.0976 12.2929 19.7071C11.9024 19.3166 11.9024 18.6834 12.2929 18.2929L17.5858 13H4C3.44772 13 3 12.5523 3 12C3 11.4477 3.44772 11 4 11H17.5858L12.2929 5.70711C11.9024 5.31658 11.9024 4.68342 12.2929 4.29289Z'/%3E%3C/svg%3E") center / contain no-repeat;
+
     transition: transform 0.2s ease;
 }
 
@@ -261,13 +298,10 @@ p {
     transform: translateX(4px);
 }
 
+/* Text links */
 
 .social-links a.text-link::after {
     display: none;
-}
-
-.social-links a.text-link {
-    padding-bottom: 0px;
 }
 
 a.text-link,
@@ -276,8 +310,8 @@ a.text-link:visited {
     display: inline-block;
     color: var(--link);
     text-decoration: none;
+    padding-bottom: 2px;
     transition: color 0.2s ease;
-    padding-bottom: 4px;
 }
 
 a.text-link::before {
@@ -297,6 +331,8 @@ a.text-link:hover::before {
     transform: scaleX(1);
 }
 
+/* Light mode link weights */
+
 :root.light a.text-link {
     font-weight: 500;
 }
@@ -305,6 +341,11 @@ a.text-link:hover::before {
 :root.light .project summary {
     font-weight: 500;
 }
+
+
+/* ========================================
+   8. THEME TOGGLE
+======================================== */
 
 .theme-toggle {
     position: fixed;
@@ -329,9 +370,32 @@ a.text-link:hover::before {
 }
 
 #theme-icon {
-    font-size: 18px;
-    line-height: 1;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    transition: none;
 }
+
+/* Dark mode: show light mode icon */
+
+:root:not(.light) #theme-icon {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M12 0a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V1a1 1 0 0 1 1-1ZM4.929 3.515a1 1 0 0 0-1.414 1.414l2.828 2.828a1 1 0 0 0 1.414-1.414L4.929 3.515ZM1 11a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2H1ZM18 12a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1ZM17.657 16.243a1 1 0 0 0-1.414 1.414l2.828 2.828a1 1 0 1 0 1.414-1.414l-2.828-2.828ZM7.757 17.657a1 1 0 1 0-1.414-1.414L3.515 19.07a1 1 0 0 0 1.414 1.414l2.828-2.828ZM20.485 4.929a1 1 0 0 0-1.414-1.414l-2.828 2.828a1 1 0 0 0 1.414 1.414l2.828-2.828ZM13 19a1 1 0 1 0-2 0v4a1 1 0 1 0 2 0v-4ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Light mode: show dark mode icon */
+
+:root.light #theme-icon {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%23000' d='M539.9552 225.28c33.4848 0 39.936 45.568 18.944 71.68a204.8 204.8 0 0 0 159.744 332.8c34.2016 0 66.6624 33.792 45.3632 60.6208A285.2864 285.2864 0 0 1 539.9552 798.72a286.72 286.72 0 1 1 0-573.44z'/%3E%3C/svg%3E");
+}
+
+
+/* ========================================
+   9. LIFELINE
+======================================== */
 
 .lifeline {
     position: fixed;
@@ -354,15 +418,98 @@ a.text-link:hover::before {
     transition: stroke 0.3s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .project::details-content {
-        transition: none;
+
+/* ========================================
+   10. ANIMATIONS
+======================================== */
+
+/* Accordion arrow */
+
+@keyframes arrow-bounce {
+    0%, 100% {
+        translate: 0 0;
     }
 
-    .project summary:hover::after {
-        animation: none;
+    40% {
+        translate: 0 -5px;
+    }
+
+    70% {
+        translate: 0 2px;
     }
 }
+
+/* Page entrance */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main > h1 {
+    animation: entrance 400ms ease both;
+    animation-delay: 0ms;
+}
+
+main > .intro {
+    animation: entrance 400ms ease both;
+    animation-delay: 100ms;
+}
+
+main > .content-section:nth-of-type(1) {
+    animation: entrance 400ms ease both;
+    animation-delay: 200ms;
+}
+
+main > .content-section:nth-of-type(2) {
+    animation: entrance 400ms ease both;
+    animation-delay: 300ms;
+}
+
+main > .content-section:nth-of-type(3) {
+    animation: entrance 400ms ease both;
+    animation-delay: 400ms;
+}
+
+main > .content-section:nth-of-type(4) {
+    animation: entrance 400ms ease both;
+    animation-delay: 500ms;
+}
+
+
+/* ========================================
+   11. THEME TRANSITIONS
+======================================== */
+
+body,
+main,
+p,
+h1,
+h2,
+a,
+button,
+summary,
+.lifeline,
+#lifeline-path {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        stroke 0.25s ease,
+        fill 0.25s ease;
+}
+
+
+/* ========================================
+   12. RESPONSIVE
+======================================== */
 
 @media (max-width: 600px) {
     body {
@@ -405,5 +552,26 @@ a.text-link:hover::before {
     .theme-toggle {
         top: 20px;
         right: 20px;
+    }
+}
+
+
+/* ========================================
+   13. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .project::details-content {
+        transition: none;
+    }
+
+    .project summary:hover::after {
+        animation: none;
+    }
+
+    main > h1,
+    main > .intro,
+    main > .content-section {
+        animation: none;
     }
 }
