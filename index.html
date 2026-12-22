@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tēio.</title>
+    <title>teio.</title>
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,6 +33,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -50,7 +51,7 @@
 
     <div class="container">
         <main>
-            <h1>tēio <span class="japanese">テイオ</span></h1>
+            <h1>teio <span class="japanese">テイオ</span></h1>
 
             <p class="intro">I craft pixels.</p>
 
@@ -59,7 +60,7 @@
 
                 <div class="section-content">
                     <p>
-                        My name is Wilson. I live in Uruguay. I design and code visual experiences. 
+                        My name is Wilson. I live in Uruguay. I code, design, and create visual experiences.
                     </p>
                     <p>
                         <a class="text-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
@@ -73,31 +74,21 @@
                 <div class="section-content project-list">
 
                     <details class="project" name="projects">
-                        <summary><span>Mule: Deliver The Vessel</span></summary>
+                        <summary>
+                            <div class="project-title">
+                                <span>DRONE 04</span>
+                                <p>A four-voice synthesizer for evolving ambient drones.</p>
+                            </div>
+                        </summary>
 
                         <div class="project-content">
-                            <p>
-                                A 2D atmospheric pixel-art game about a slave automaton
-                                tasked with delivering a human vessel through a ruined world.
-                            </p>
-                            <p class="project-meta">game development · godot</p>
-                        </div>
-                    </details>
-
-                    <details class="project" name="projects">
-                        <summary><span>Coming soon</span></summary>
-
-                        <div class="project-content">
-                            <p>Coming soon.</p>
-                            <p class="project-meta">web development · experimental</p>
-                        </div>
-                    </details>
-                    <details class="project" name="projects">
-                        <summary><span>Coming soon</span></summary>
-
-                        <div class="project-content">
-                            <p>Coming soon.</p>
-                            <p class="project-meta">web development · experimental</p>
+                            <img src="/project.png">
+                            <p>A browser-based synthesizer built with JavaScript and the Web Audio API. It uses four oscillators with individual pitch, waveform and level controls, paired FM modulation, pitch drift, filtering, stereo panning, convolution reverb and a granular engine that captures and reshapes the live audio signal.</p>
+                            <p>The interface features custom knobs, waveform selectors and faders, all connected to a realtime audio engine, with an integrated visualizer.</p>
+                            <p>The project explores building a complete interactive sound instrument from scratch, combining audio programming, interface design and visual development.</p>
+                            <p><a class="text-link" href="/drone" target="_blank" rel="noopener noreferrer">Try it</a></p>
+                            <p class="project-meta">web development · audio</p>
+                            
                         </div>
                     </details>
 
@@ -113,6 +104,7 @@
                     <a href="https://instagram.com/teiodev" target="_blank" rel="noopener noreferrer">instagram</a>
                 </div>
             </section>
+
             <section class="content-section">
                 <h2>contact</h2>
 
@@ -123,114 +115,7 @@
         </main>
     </div>
 
-    <script>
-
-        // Initial vertical positioning
-
-        const main = document.querySelector("main");
-        const container = document.querySelector(".container");
-        const projects = document.querySelectorAll(".project");
-
-        function centerInitially() {
-            if ([...projects].some(project => project.open)) {
-                return;
-            }
-
-            main.style.marginTop = "0px";
-
-            const containerHeight = container.clientHeight;
-            const contentHeight = main.offsetHeight;
-
-            const top = Math.max(
-                0,
-                Math.round((containerHeight - contentHeight) / 2)
-            );
-
-            main.style.marginTop = `${top}px`;
-        }
-
-        window.addEventListener("load", centerInitially);
-
-        window.addEventListener("resize", centerInitially);
-
-
-        // Lifeline animation
-
-        const path = document.getElementById("lifeline-path");
-
-        const height = 600;
-        const center = 50;
-
-        let time = 0;
-
-        function animate() {
-            time += 0.018;
-
-            let d = "";
-
-            for (let y = 0; y <= height; y += 2) {
-
-                const envelope = Math.sin(Math.PI * y / height);
-
-                const wave =
-                    Math.sin(y * 0.025 + time) * 18
-                    + Math.sin(y * 0.065 - time * 1.4) * 10
-                    + Math.sin(y * 0.12 + time * 0.7) * 5
-                    + Math.sin(y * 0.008 + time * 0.5) * 12;
-
-                const x = center + wave * envelope;
-
-                d += (y === 0 ? "M" : "L") + x + " " + y + " ";
-            }
-
-            path.setAttribute("d", d);
-
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-
-
-        // Theme toggle
-
-        const toggle = document.getElementById("theme-toggle");
-        const icon = document.getElementById("theme-icon");
-        const label = document.getElementById("theme-label");
-
-        function setTheme(theme) {
-
-            const isLight = theme === "light";
-
-            document.documentElement.classList.toggle("light", isLight);
-            document.documentElement.style.colorScheme = theme;
-
-            icon.textContent = "◐";
-            label.textContent = isLight ? "dark" : "light";
-            toggle.classList.toggle("active", isLight);
-
-            toggle.setAttribute(
-                "aria-label",
-                `Switch to ${isLight ? "dark" : "light"} mode`
-            );
-
-            document.querySelector('meta[name="theme-color"]')
-                .setAttribute(
-                    "content",
-                    isLight ? "#f5f5f5" : "#0a0a0a"
-                );
-
-            localStorage.setItem("theme", theme);
-        }
-
-        toggle.addEventListener("click", () => {
-            const isLight = document.documentElement.classList.contains("light");
-
-            setTheme(isLight ? "dark" : "light");
-        });
-
-        setTheme(initialTheme);
-
-    </script>
+    <script src="/script.js" defer></script>
 
 </body>
 </html>
