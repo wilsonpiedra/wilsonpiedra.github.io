@@ -90,6 +90,49 @@ p {
     margin-bottom: 32px;
 }
 
+/* Logo jitter */
+
+.logo-jitter {
+    display: inline-block;
+}
+
+.logo-jitter:hover {
+    animation: fx-jitter 1.9s steps(1) infinite;
+}
+
+@keyframes fx-jitter {
+    0%, 7%, 15%, 55%, 100% {
+        transform: none;
+        opacity: 1;
+    }
+
+    8% {
+        transform: skewX(-14deg) translateX(-4px);
+    }
+
+    10% {
+        transform: skewX(10deg) translateX(3px);
+    }
+
+    12% {
+        transform: translateY(-3px);
+        opacity: 0.6;
+    }
+
+    46% {
+        transform: skewX(8deg);
+    }
+
+    48% {
+        transform: skewX(-6deg) translateY(2px);
+        opacity: 0.75;
+    }
+
+    50% {
+        transform: translateX(2px);
+    }
+}
+
 .japanese {
     color: var(--text);
     font-weight: 400;
